@@ -110,7 +110,6 @@ Vynqora/
 
 ---
 
-## Credits & License
+## License
 
-- Released under the [MIT License](LICENSE) — © 2026 **Raj Dalvi** *(portions derived from Plexo, © 2026 Anmol Kapil, MIT License)*.
-- Minimal UI craft guided by the **Unslop** methodology ([`heydamir/unslop`](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0).
+Released under the [MIT License](LICENSE) — © 2026 **Raj Dalvi**.
