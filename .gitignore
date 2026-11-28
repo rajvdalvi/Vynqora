@@ -1,0 +1,21 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+outputs/
+*.asar
+*.exe
+*.7z
+*.msi
+
+# Runtime & profile directories
+chrome_snap_profile/
+smoke_profile/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log

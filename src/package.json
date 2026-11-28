@@ -1,0 +1,33 @@
+{
+  "name": "vynqora",
+  "version": "1.0.0",
+  "description": "Speed up downloads by combining multiple network connections in parallel",
+  "main": "./out/main/index.js",
+  "author": "Raj Dalvi",
+  "homepage": "https://github.com/rajvdalvi/Vynqora",
+  "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "bittorrent-peerid": "2.0.2",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.3.0",
+    "date-fns": "^4.4.0",
+    "electron-updater": "^6.8.9",
+    "fs-chunk-store": "5.0.1",
+    "koffi": "^2.16.3",
+    "lucide-react": "^1.47.0",
+    "parse-torrent": "11.0.24",
+    "react-day-picker": "^10.0.2",
+    "webtorrent": "3.0.21",
+    "zustand": "^5.0.15"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "electron-winstaller@5.4.0": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "node-datachannel@0.32.3": true
+  }
+}
