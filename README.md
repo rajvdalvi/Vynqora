@@ -1,27 +1,40 @@
 <div align="center">
-  <img src="assets/icon-dark.png" alt="Vynqora Logo" width="88" />
-  <h1>Vynqora</h1>
-  <h3>Bond multiple networks into one faster download stream on Windows.</h3>
+  <img src="assets/icon-dark.png" alt="Vyanqora — Multi-Network Download Manager Logo" width="96" />
+  <h1>Vyanqora</h1>
+  <h3>Fast Multi-Network Download Manager for Windows</h3>
+  <p><strong>Combine Wi-Fi, Ethernet, and USB Tethering into one faster parallel download stream.</strong></p>
 
   <p>
-    <a href="https://rajvdalvi.github.io/Vynqora/"><img src="https://img.shields.io/badge/Website-Live%20Showcase-38BDF8?style=flat-square" alt="Website" /></a>
-    <a href="https://github.com/rajvdalvi/Vynqora/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0ea5e9?style=flat-square" alt="Platform" /></a>
-    <a href="https://github.com/rajvdalvi/Vynqora/releases"><img src="https://img.shields.io/badge/Release-v2.0.0-10b981?style=flat-square" alt="Latest Release" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6b7280?style=flat-square" alt="License" /></a>
-    <a href="https://github.com/rajvdalvi"><img src="https://img.shields.io/badge/Developer-Raj%20Dalvi-111827?style=flat-square" alt="Developer" /></a>
+    <a href="https://github.com/rajvdalvi/Vynqora/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20Setup-007AFF?style=for-the-badge&logo=windows&logoColor=white" alt="Download Vyanqora for Windows" /></a>
+    <a href="https://github.com/rajvdalvi/Vynqora/releases/latest"><img src="https://img.shields.io/badge/Extension-Chrome%20MV3-30D158?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Chrome Extension" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge" alt="MIT License" /></a>
   </p>
 
   <p>
-    <strong>Vynqora</strong> speeds up HTTP and BitTorrent downloads by splitting files into parallel chunks and bonding multiple network interfaces — such as <strong>Wi-Fi</strong>, <strong>USB Tethering</strong>, and <strong>Ethernet</strong> — simultaneously inside a crisp <strong>AMOLED Black</strong> and <strong>Alabaster Light</strong> desktop interface.
-  </p>
-
-  <p>
-    <a href="https://github.com/rajvdalvi/Vynqora/releases/download/v2.0.0/Vyanqora-Setup.exe"><strong>Download Windows Setup</strong></a> •
-    <a href="https://rajvdalvi.github.io/Vynqora/"><strong>Live Showcase</strong></a> •
-    <a href="RELEASE_NOTES.md"><strong>Release Notes</strong></a> •
-    <a href="#features"><strong>Features</strong></a>
+    <a href="https://github.com/rajvdalvi/Vynqora/releases/latest"><strong>Download Latest</strong></a> •
+    <a href="#features"><strong>Features</strong></a> •
+    <a href="#chrome-extension"><strong>Chrome Extension</strong></a> •
+    <a href="#screenshots"><strong>Screenshots</strong></a> •
+    <a href="#faq"><strong>FAQ</strong></a>
   </p>
 </div>
+
+---
+
+**Vyanqora** is a free, modern **Windows download manager** designed to speed up large HTTP/HTTPS and BitTorrent downloads by splitting files into parallel chunks across **multiple internet connections simultaneously** — including **Wi-Fi**, **Ethernet**, and **USB Tethering** — without requiring a VPN or system-wide proxy.
+
+## Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Multi-Network Bonding** | Aggregate bandwidth from Wi-Fi, Ethernet, and mobile USB tethering on a single download stream. |
+| **Parallel HTTP Chunk Engine** | Automatically splits range-capable files into concurrent segments with instant pause and resume. |
+| **Built-In BitTorrent Support** | Download `.torrent` files and magnet links with per-network interface routing. |
+| **Chrome Download Catcher** | Dedicated Manifest V3 Chrome extension catches browser downloads directly over a private local bridge (`127.0.0.1:19388–19390`). |
+| **Live Throughput Telemetry** | Real-time smoothed speed graphs, per-interface stream flow, and interactive chunk verification matrix. |
+| **Light & Dark Themes** | Clean translucent interface supporting both Light and Dark modes with smooth spring animations. |
+| **Speed Limits & Scheduling** | Built-in slow mode, per-network bandwidth/data caps, scheduling windows, and system tray persistence. |
+| **Zero Telemetry Prompt** | Clean Welcome screen and private local-first operation — no ads, no forced data collection. |
 
 ---
 
@@ -30,83 +43,58 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/downloading-dark.png" width="100%" alt="Vynqora Active Download — AMOLED Black" />
-      <br />
-      <b>Bonded Download Telemetry (AMOLED Black)</b>
-      <br />
-      <sub>Live converging stream topology, cubic spline throughput graph, and chunk matrix</sub>
+      <img src="screenshots/downloading-dark.png" width="100%" alt="Vyanqora active multi-network download in Dark mode" />
+      <br /><b>Active Bonded Download (Dark Mode)</b>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/downloading-light.png" width="100%" alt="Vynqora Active Download — Light Mode" />
-      <br />
-      <b>Alabaster Light Mode</b>
-      <br />
-      <sub>High-contrast light palette with matching titlebar framing and stream indicators</sub>
+      <img src="screenshots/downloading-light.png" width="100%" alt="Vyanqora active multi-network download in Light mode" />
+      <br /><b>Active Bonded Download (Light Mode)</b>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/downloads-dark.png" width="100%" alt="Vynqora Downloads Queue" />
-      <br />
-      <b>Downloads Queue &amp; Progress</b>
-      <br />
-      <sub>Per-network segmented progress bars, active network switcher, and instant filters</sub>
+      <img src="screenshots/downloads-dark.png" width="100%" alt="Vyanqora downloads queue" />
+      <br /><b>Downloads Queue &amp; Progress</b>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/complete-dark.png" width="100%" alt="Vynqora Completion Summary" />
-      <br />
-      <b>Completion Summary &amp; Breakdown</b>
-      <br />
-      <sub>Peak/average speed telemetry, network contribution bar, and chunk verification summary</sub>
+      <img src="screenshots/complete-dark.png" width="100%" alt="Vyanqora download completion summary" />
+      <br /><b>Completion Summary &amp; Breakdown</b>
     </td>
   </tr>
 </table>
 
 ---
 
-<h2 id="features">Features</h2>
-
-### Multi-Network Parallel Bonding
-- **Simultaneous Interface Aggregation:** Combine **Wi-Fi**, **USB Tethering**, and **Ethernet** connections on a single download without OS-level VPN routing tricks.
-- **HTTP Range Splitting & BitTorrent Support:** Automatically segments range-capable HTTP/HTTPS files into chunks (and handles magnet links / `.torrent` files via WebTorrent) with per-network stream controls.
-- **Live Throughput & Chunk Telemetry:** Inspect real-time smoothed bandwidth per interface, hover over any second in the 60-second history spline, and inspect individual chunk verification inside the interactive block grid.
-
-### AMOLED Black UI & Motion System
-- **True `#000000` AMOLED Dark Mode + Alabaster Light Mode:** Zero washed-out greys, crisp `1px` hairlines, tabular monospace telemetry figures (`tabular-nums`), and automatic Windows 11 titlebar button syncing.
-- **Speed-Scaled Stream Animations:** Dual-layer conduit paths animate packet streams proportionally to each interface's live throughput, paired with subtle active-bar gleams and eased `cubic-bezier(0.22, 1, 0.36, 1)` view transitions.
-- **Bandwidth Controls & Scheduling:** Built-in `Slow mode` toggle, per-network speed/data limits, download scheduling windows, clipboard link detection (`Ctrl+V` / drag-and-drop), and system tray background persistence.
-
----
-
 ## Installation
 
-Download **`Vyanqora-Setup.exe`** (`161.16 MB`) from [Releases](https://github.com/rajvdalvi/Vynqora/releases) for Windows 10 / 11 (`x64`). Standard per-user installation installs cleanly to `%LOCALAPPDATA%\Programs\Vynqora` without requiring elevation.
+### Desktop App (Windows 10 / 11, x64)
+1. Download **`Vyanqora-Setup.exe`** (`161.16 MB`) from the [**Releases**](https://github.com/rajvdalvi/Vynqora/releases/latest) page.
+2. Run the installer — installs per-user into `%LOCALAPPDATA%\Programs\Vyanqora` with no administrator elevation required.
+3. Optional checksum verification in PowerShell:
+   ```powershell
+   Get-FileHash .\Vyanqora-Setup.exe -Algorithm SHA256
+   # Expected: BE39B07637CFC276DFAC058393AE59B761A85D9B0FC4E78163289EB89A33A290
+   ```
 
-See [RELEASE_NOTES.md](RELEASE_NOTES.md) for SHA-256 checksums and release verification.
+<h2 id="chrome-extension">Chrome Extension (Direct Download Catch)</h2>
+
+1. Download **`Vyanqora-Chrome-Extension.zip`** (`35.4 KB`) from [**Releases**](https://github.com/rajvdalvi/Vynqora/releases/latest) and extract it to a folder.
+2. Open `chrome://extensions` in Google Chrome, Edge, or Brave.
+3. Enable **Developer mode** (top right) and click **Load unpacked**.
+4. Select the extracted folder — downloads will now hand off directly to **Vyanqora**.
 
 ---
 
-## Project Structure
+## FAQ
 
-```text
-Vynqora/
-├── assets/                      # Multi-DPI app icon (.ico) & geometric emblem (.png)
-├── docs/                        # GitHub Pages showcase website
-├── installer/
-│   └── Vynqora-Setup.iss        # Inno Setup 6 single-file Windows installer script
-├── screenshots/                 # AMOLED Dark & Light UI captures
-├── src/
-│   ├── out/
-│   │   ├── main/                # Electron main process, network bonding & updater
-│   │   ├── preload/             # Context-isolated IPC bridge
-│   │   └── renderer/            # Redesigned AMOLED UI, animations & spline charts
-│   ├── resources/               # App runtime icon assets
-│   └── package.json
-├── .gitignore
-├── LICENSE
-├── README.md
-└── RELEASE_NOTES.md
-```
+**Can Vyanqora really combine Wi-Fi and USB tethering at the same time?**  
+Yes. Vyanqora binds individual parallel HTTP/torrent connections directly to each active network adapter so both links download different chunks of the same file simultaneously.
+
+**Is Vyanqora free to use?**  
+Yes — Vyanqora is free with no ads and released under the [MIT License](LICENSE).
+
+**Does the Chrome extension send my cookies anywhere online?**  
+No. It communicates exclusively with your local Vyanqora desktop app on `127.0.0.1` (`ports 19388–19390`).
 
 ---
 
