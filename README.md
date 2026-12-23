@@ -6,7 +6,7 @@
   <p>
     <a href="https://rajvdalvi.github.io/Vynqora/"><img src="https://img.shields.io/badge/Website-Live%20Showcase-38BDF8?style=flat-square" alt="Website" /></a>
     <a href="https://github.com/rajvdalvi/Vynqora/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0ea5e9?style=flat-square" alt="Platform" /></a>
-    <a href="https://github.com/rajvdalvi/Vynqora/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-10b981?style=flat-square" alt="Latest Release" /></a>
+    <a href="https://github.com/rajvdalvi/Vynqora/releases"><img src="https://img.shields.io/badge/Release-v2.0.0-10b981?style=flat-square" alt="Latest Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6b7280?style=flat-square" alt="License" /></a>
     <a href="https://github.com/rajvdalvi"><img src="https://img.shields.io/badge/Developer-Raj%20Dalvi-111827?style=flat-square" alt="Developer" /></a>
   </p>
@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/rajvdalvi/Vynqora/releases/download/v1.0.0/Vynqora-Setup.exe"><strong>Download Windows Setup</strong></a> •
+    <a href="https://github.com/rajvdalvi/Vynqora/releases/download/v2.0.0/Vyanqora-Setup.exe"><strong>Download Windows Setup</strong></a> •
     <a href="https://rajvdalvi.github.io/Vynqora/"><strong>Live Showcase</strong></a> •
     <a href="RELEASE_NOTES.md"><strong>Release Notes</strong></a> •
     <a href="#features"><strong>Features</strong></a>
@@ -80,7 +80,7 @@
 
 ## Installation
 
-Download **`Vynqora-Setup.exe`** (`123.52 MB`) from [Releases](https://github.com/rajvdalvi/Vynqora/releases) for Windows 10 / 11 (`x64`). Standard per-user installation installs cleanly to `%LOCALAPPDATA%\Programs\Vynqora` without requiring elevation.
+Download **`Vyanqora-Setup.exe`** (`161.16 MB`) from [Releases](https://github.com/rajvdalvi/Vynqora/releases) for Windows 10 / 11 (`x64`). Standard per-user installation installs cleanly to `%LOCALAPPDATA%\Programs\Vynqora` without requiring elevation.
 
 See [RELEASE_NOTES.md](RELEASE_NOTES.md) for SHA-256 checksums and release verification.
 

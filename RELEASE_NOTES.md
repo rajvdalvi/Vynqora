@@ -1,37 +1,39 @@
-# Vynqora v1.0.0 — Official Windows Release
+# Vyanqora v2.0.0 — iOS 26 Liquid Glass Release
 
-**Release Date:** November 2026  
+**Release Date:** December 2026  
 **Developer:** Raj Dalvi  
-**Platform:** Windows 10 / 11 (`x64`)  
-**Runtime:** Self-contained Electron desktop runtime (no external Node/runtime dependencies required)
+**Platform:** Windows 10 / 11 (`x64`) + Google Chrome (Manifest V3)  
+**Runtime:** Self-contained Electron desktop runtime (no external dependencies required)
 
 ---
 
-### Highlights in v1.0.0
+### Highlights in v2.0.0
 
-- **True AMOLED Black Dark Mode & Alabaster Light Mode:** Pure `#000000` OLED canvas paired with `#07080b` raised panels, synchronized Windows 11 `titleBarOverlay` controls, and crisp jewel telemetry accents (`#38bdf8` cobalt-cyan, `#10b981` Wi-Fi emerald, `#f59e0b` USB amber, `#818cf8` Ethernet periwinkle).
-- **Multi-Connection Converging Logo:** Custom geometric emblem illustrating three parallel network streams uniting into a single target file on dark slate.
-- **Fluid Telemetry & Download Animations:**
-  - Dual-layer converging stream topology (`CombineDiagram`) with speed-scaled data packet motion and a harmonic merge-node pulse ring.
-  - Smoothed cubic spline bandwidth charts (`ThroughputChart`) with soft vertical area gradients and live hover inspection.
-  - Interactive chunk matrix (`BlockGrid`) and segmented progress bars with active transfer gleam sweeps and eased transitions.
-- **Single-File Windows Setup:** Per-user Inno Setup 6 installer (`Vynqora-Setup.exe`) with `vynqora://` protocol registration, desktop/Start Menu icons, and automatic shell icon cache refresh.
+- **iOS 26 Liquid Glass v2 Interface:** Rebuilt with **LiqUIdify** design tokens, dual-layer specular rim highlights, living ambient caustic mesh, Apple HIG typography, and smooth **WWDC spring animations** in both **Alabaster Light** and **Obsidian Dark** modes.
+- **Minimal Eye-Catching iOS App Icon:** Brand-new sapphire-to-electric-cyan Apple squircle icon expressing multiple parallel streams merging into one fast download arrow — embedded across `Vyanqora.exe`, Taskbar, System Tray, Start Menu, Desktop, and Windows Settings → Apps.
+- **Clean Welcome Screen (Zero Telemetry Prompt):** Streamlined single-screen iOS Liquid Glass Welcome flow with no data-sharing nag.
+- **Dedicated Vyanqora Chrome Extension (Manifest V3):**
+  - Automatically catches downloads in Chrome and forwards them directly to Vyanqora over an isolated local bridge (`127.0.0.1:19388–19390`).
+  - Legacy Plexo extension support has been completely removed.
+  - Includes a matching Liquid Glass popup, live connection indicator, auto-catch toggle, right-click **Download with Vyanqora** menu, and extension preferences.
 
 ---
 
-### Release Assets & Checksum
+### Release Assets & Checksums
 
 | File | Platform | Size | SHA-256 Checksum |
 |:---|:---:|:---:|:---|
-| [**Vynqora-Setup.exe**](https://github.com/rajvdalvi/Vynqora/releases/download/v1.0.0/Vynqora-Setup.exe) | Windows 10 / 11 (x64) | 123.52 MB | `B22CEF434DACE8F0452B9576E178CA9ECB63A83098C359CE12E4AAB056CE6C40` |
+| [**Vyanqora-Setup.exe**](https://github.com/rajvdalvi/Vynqora/releases/download/v2.0.0/Vyanqora-Setup.exe) | Windows 10 / 11 (x64) | 161.16 MB | `BE39B07637CFC276DFAC058393AE59B761A85D9B0FC4E78163289EB89A33A290` |
+| [**Vyanqora-Chrome-Extension.zip**](https://github.com/rajvdalvi/Vynqora/releases/download/v2.0.0/Vyanqora-Chrome-Extension.zip) | Chrome / Edge / Brave (MV3) | 35.4 KB | `5A800A486FF862FF483CDF128DEE5133F8A09D36BC3AC29A5C7858001CCDA285` |
 
 ---
 
 ### Installation & Verification
 
-1. Download **`Vynqora-Setup.exe`** from the [Releases](https://github.com/rajvdalvi/Vynqora/releases) page.
-2. Run the setup (installs per-user to `%LOCALAPPDATA%\Programs\Vynqora`).
-3. Verify file integrity in PowerShell if desired:
+1. Download **`Vyanqora-Setup.exe`** and run the installer (per-user install to `%LOCALAPPDATA%\Programs\Vyanqora`, no admin elevation required).
+2. *(Optional)* Extract **`Vyanqora-Chrome-Extension.zip`**, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked** to catch downloads directly from Chrome.
+3. Verify integrity in PowerShell:
    ```powershell
-   Get-FileHash .\Vynqora-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Vyanqora-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Vyanqora-Chrome-Extension.zip -Algorithm SHA256
    ```
