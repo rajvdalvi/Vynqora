@@ -1,21 +1,20 @@
-# Vyanqora v2.0.0 — iOS 26 Liquid Glass Release
+# Vyanqora
 
-**Release Date:** December 2026  
 **Developer:** Raj Dalvi  
 **Platform:** Windows 10 / 11 (`x64`) + Google Chrome (Manifest V3)  
 **Runtime:** Self-contained Electron desktop runtime (no external dependencies required)
 
 ---
 
-### Highlights in v2.0.0
+### Highlights
 
-- **iOS 26 Liquid Glass v2 Interface:** Rebuilt with **LiqUIdify** design tokens, dual-layer specular rim highlights, living ambient caustic mesh, Apple HIG typography, and smooth **WWDC spring animations** in both **Alabaster Light** and **Obsidian Dark** modes.
-- **Minimal Eye-Catching iOS App Icon:** Brand-new sapphire-to-electric-cyan Apple squircle icon expressing multiple parallel streams merging into one fast download arrow — embedded across `Vyanqora.exe`, Taskbar, System Tray, Start Menu, Desktop, and Windows Settings → Apps.
-- **Clean Welcome Screen (Zero Telemetry Prompt):** Streamlined single-screen iOS Liquid Glass Welcome flow with no data-sharing nag.
+- **Refined Translucent Interface:** Crisp **Light** and **Dark** appearance modes with smooth spring animations, specular surface depth, and clean typography.
+- **Minimal App Icon:** Vibrant blue squircle emblem expressing multiple parallel streams merging into one fast download arrow — embedded across `Vyanqora.exe`, Taskbar, System Tray, Start Menu, Desktop, and Windows Settings → Apps.
+- **Clean Welcome Screen:** Streamlined single-screen Welcome flow with no data-sharing prompt.
 - **Dedicated Vyanqora Chrome Extension (Manifest V3):**
   - Automatically catches downloads in Chrome and forwards them directly to Vyanqora over an isolated local bridge (`127.0.0.1:19388–19390`).
   - Legacy Plexo extension support has been completely removed.
-  - Includes a matching Liquid Glass popup, live connection indicator, auto-catch toggle, right-click **Download with Vyanqora** menu, and extension preferences.
+  - Includes a compact popup with live connection indicator, auto-catch toggle, right-click **Download with Vyanqora** menu, and extension preferences.
 
 ---
 
