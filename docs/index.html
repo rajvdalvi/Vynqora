@@ -1,459 +1,502 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vynqora — Bond Multiple Networks Into One Faster Download</title>
-  <meta name="description" content="Vynqora combines Wi-Fi, USB tethering, and Ethernet in parallel to accelerate HTTP and torrent downloads on Windows with an AMOLED Black minimal UI." />
-  <meta name="author" content="Raj Dalvi" />
-  <link rel="icon" type="image/png" href="assets/icon-dark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>Vyanqora — Multi-Network Download Manager for Windows</title>
+  <meta name="description" content="Combine Wi-Fi, Ethernet, and USB Tethering into one faster parallel download stream on Windows. Free, modern, with Chrome MV3 extension." />
+  <meta property="og:title" content="Vyanqora — Multi-Network Download Manager" />
+  <meta property="og:description" content="Bond Wi-Fi, Ethernet, and USB Tethering simultaneously for faster HTTP & BitTorrent downloads on Windows." />
+  <meta property="og:image" content="screenshots/downloading-dark.png" />
+  <link rel="icon" type="image/x-icon" href="assets/vynqora.ico" />
+  <link rel="apple-touch-icon" href="assets/icon-dark.png" />
   <style>
     :root {
-      --bg: #000000;
-      --surface: #07080b;
-      --surface-alt: #0e1017;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.17);
-      --text: #f8fafc;
-      --subtext: #94a3b8;
-      --muted: #64748b;
-      --accent: #38bdf8;
-      --on-accent: #020810;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      --mono: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.42, 0.64, 1);
+      --accent: #007aff;
+      --accent-2: #00c2ff;
       --wifi: #10b981;
       --usb: #f59e0b;
-      --eth: #818cf8;
-      --shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      --eth: #007aff;
     }
 
-    html.light {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-alt: #eef2f7;
-      --border: rgba(15, 23, 42, 0.085);
-      --border-strong: rgba(15, 23, 42, 0.17);
-      --text: #0f172a;
-      --subtext: #475569;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --on-accent: #ffffff;
-      --accent-soft: rgba(2, 132, 199, 0.10);
-      --wifi: #0d9488;
-      --usb: #d97706;
-      --eth: #4f46e5;
-      --shadow: 0 24px 55px rgba(15, 23, 42, 0.08);
+    html[data-theme="light"] {
+      --bg: #eaf0f9;
+      --ink: #0b1220;
+      --ink-2: rgba(11, 18, 32, 0.68);
+      --ink-3: rgba(11, 18, 32, 0.46);
+      --glass: rgba(255, 255, 255, 0.66);
+      --glass-strong: rgba(255, 255, 255, 0.80);
+      --border: rgba(255, 255, 255, 0.88);
+      --border-outer: rgba(15, 23, 42, 0.085);
+      --inset: rgba(15, 23, 42, 0.045);
+      --shadow: 0 22px 56px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --mesh-1: rgba(0, 180, 255, 0.28);
+      --mesh-2: rgba(11, 77, 255, 0.20);
+      --mesh-3: rgba(16, 185, 129, 0.16);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #04060c;
+      --ink: #f8fafc;
+      --ink-2: rgba(226, 232, 240, 0.74);
+      --ink-3: rgba(148, 163, 184, 0.62);
+      --glass: rgba(16, 22, 36, 0.58);
+      --glass-strong: rgba(20, 28, 44, 0.78);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-outer: rgba(0, 0, 0, 0.55);
+      --inset: rgba(255, 255, 255, 0.065);
+      --shadow: 0 28px 72px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --mesh-1: rgba(0, 180, 255, 0.20);
+      --mesh-2: rgba(11, 77, 255, 0.22);
+      --mesh-3: rgba(48, 209, 88, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: var(--font);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 320ms var(--spring), color 260ms var(--spring);
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    /* Ambient caustic mesh */
+    .ambient { position: fixed; inset: -25%; pointer-events: none; z-index: 0; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+    .b1 { width: 52vw; height: 52vw; left: 4%; top: 2%; background: var(--mesh-1); animation: drift 20s ease-in-out infinite alternate; }
+    .b2 { width: 46vw; height: 46vw; right: 2%; top: 14%; background: var(--mesh-2); animation: drift-alt 24s ease-in-out infinite alternate; }
+    .b3 { width: 48vw; height: 48vw; left: 26%; bottom: 2%; background: var(--mesh-3); animation: drift 28s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+    @keyframes drift-alt { to { transform: translate3d(-4%, -3%, 0) scale(1.1); } }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(34px) saturate(195%);
+      -webkit-backdrop-filter: blur(34px) saturate(195%);
+      border: 0.5px solid var(--border);
+      box-shadow: var(--shadow), 0 0 0 0.5px var(--border-outer);
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-    }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; }
-    .nav-pill {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 10px;
-    }
-    .nav-pill a {
-      padding: 6px 14px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--subtext);
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .nav-pill a:hover, .nav-pill a.active {
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 36px;
-      padding: 0 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
-    .icon-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
 
-    .hero { padding: 84px 0 56px; text-align: center; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 22px;
+    /* Floating glass nav */
+    .nav-shell { position: sticky; top: 14px; z-index: 40; padding: 0 16px; margin-top: 14px; }
+    nav {
+      max-width: 980px; margin: 0 auto; height: 56px; padding: 0 10px 0 14px;
+      border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 18px;
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 110, 255, 0.35); transition: transform 240ms var(--bounce); }
+    .brand:hover img { transform: scale(1.08) rotate(-2deg); }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 500;
+      padding: 7px 12px; border-radius: 999px; transition: background 180ms, color 180ms;
     }
-    .hero p.lead {
-      max-width: 650px;
-      margin: 0 auto 32px;
-      color: var(--subtext);
-      font-size: 17px;
+    .nav-links a:hover { background: var(--inset); color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 999px; background: var(--inset);
+      border: 0.5px solid var(--border-outer);
     }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
+    .seg button {
+      border: none; background: transparent; color: var(--ink-2); font: 600 12px/1 var(--font);
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: all 220ms var(--spring);
     }
+    .seg button.active { background: var(--glass-strong); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; border: none; cursor: pointer; font: 600 14px/1 var(--font);
+      padding: 12px 22px; border-radius: 999px; transition: transform 160ms var(--spring), box-shadow 200ms var(--spring), background 200ms;
+    }
+    .btn:active { transform: scale(0.955); transition-duration: 90ms; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-weight: 600;
-      font-size: 14.5px;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      color: #fff; background: linear-gradient(180deg, #1b8cff 0%, #0066f5 100%);
+      box-shadow: 0 10px 26px rgba(0, 102, 245, 0.36), inset 0 1px 0 rgba(255,255,255,0.38);
     }
-    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14.5px;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-alt); }
-    .hero-note { font-size: 13px; color: var(--muted); }
+    .btn-primary:hover { transform: translateY(-1.5px) scale(1.015); box-shadow: 0 14px 34px rgba(0, 102, 245, 0.44); }
+    .btn-glass { color: var(--ink); background: var(--glass-strong); border: 0.5px solid var(--border); box-shadow: var(--shadow); }
+    .btn-glass:hover { transform: translateY(-1.5px); }
+    .btn-sm { padding: 8px 15px; font-size: 13px; }
 
-    .hero-frame {
-      margin: 44px auto 0;
-      max-width: 920px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 10px;
-      box-shadow: var(--shadow);
+    /* Hero */
+    .hero { text-align: center; padding: 78px 0 42px; }
+    .hero-icon {
+      width: 98px; height: 98px; border-radius: 24px; margin: 0 auto 24px; display: block;
+      box-shadow: 0 22px 54px rgba(0, 108, 255, 0.36), inset 0 1px 0 rgba(255,255,255,0.55);
+      animation: float 5s ease-in-out infinite;
     }
-    .hero-frame img { width: 100%; display: block; border-radius: 8px; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 18px;
+    }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wifi); box-shadow: 0 0 8px var(--wifi); }
+    h1 {
+      font-size: clamp(38px, 6.5vw, 68px); line-height: 1.04; letter-spacing: -0.04em;
+      font-weight: 800; max-width: 820px; margin: 0 auto 18px;
+    }
+    .grad-text { background: linear-gradient(135deg, #007aff 0%, #00c2ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(16px, 2.2vw, 19px); color: var(--ink-2); max-width: 620px; margin: 0 auto 30px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
+    .hero-meta { font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
 
-    section { padding: 72px 0; border-top: 1px solid var(--border); }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-    .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-    .section-head p { color: var(--subtext); font-size: 15.5px; }
+    /* Showcase switcher */
+    .section { padding: 48px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; font-weight: 700; margin-bottom: 8px; }
+    .section-head p { color: var(--ink-2); font-size: 15.5px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 999px; width: fit-content; margin: 0 auto 22px; }
+    .tab {
+      border: none; background: transparent; color: var(--ink-2); font: 600 13px/1 var(--font);
+      padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all 240ms var(--spring);
+    }
+    .tab.active { background: var(--glass-strong); color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+    .shot-frame { border-radius: 26px; padding: 12px; overflow: hidden; cursor: zoom-in; }
+    .shot-frame img {
+      width: 100%; display: block; border-radius: 16px; aspect-ratio: 16/13; object-fit: cover; object-position: top;
+      transition: opacity 260ms var(--spring), transform 420ms var(--spring);
+    }
+    .shot-frame:hover img { transform: scale(1.012); }
+    .shot-caption { text-align: center; font-size: 13px; color: var(--ink-2); margin-top: 12px; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: border-color 0.2s;
+    /* Interactive Bonding Calculator */
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .panel { border-radius: 24px; padding: 26px; }
+    .slider-row { margin-bottom: 18px; }
+    .slider-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+    .slider-val { font-family: var(--mono); font-size: 13px; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+      background: var(--inset); outline: none;
     }
-    .card:hover { border-color: var(--border-strong); }
-    .card h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; }
-    .card p { color: var(--subtext); font-size: 14px; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.28); cursor: pointer;
+    }
+    .calc-result { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .big-num { font-size: clamp(40px, 5vw, 56px); font-weight: 800; letter-spacing: -0.04em; font-family: var(--mono); line-height: 1; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--inset); overflow: hidden; display: flex; gap: 2px; }
+    .bar-seg { height: 100%; border-radius: 999px; transition: width 240ms var(--spring); }
+    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-stat { padding: 12px 14px; border-radius: 14px; background: var(--inset); }
+    .mini-stat small { display: block; font-size: 11.5px; color: var(--ink-3); }
+    .mini-stat strong { font-size: 18px; font-family: var(--mono); }
 
-    .lane-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .lane {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--subtext);
+    /* Bento Features */
+    .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .bento-card { border-radius: 22px; padding: 22px; transition: transform 240ms var(--spring); }
+    .bento-card:hover { transform: translateY(-4px); }
+    .bento-ico {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(0, 122, 255, 0.14); color: var(--accent); font-size: 18px; margin-bottom: 14px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 999px; }
+    .bento-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .bento-card p { font-size: 13.5px; color: var(--ink-2); }
 
-    .shot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
-    .shot-meta { padding: 16px 20px; }
-    .shot-meta h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .shot-meta p { font-size: 13.5px; color: var(--subtext); }
+    /* Checksum card */
+    .hash-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; padding: 16px 20px; margin-top: 12px; }
+    .hash-box code { font-family: var(--mono); font-size: 12px; color: var(--ink-2); word-break: break-all; }
 
-    .checksum-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 780px;
-      margin: 0 auto;
+    /* FAQ Accordion */
+    .faq { display: flex; flex-direction: column; gap: 10px; max-width: 780px; margin: 0 auto; }
+    .faq-item { border-radius: 18px; overflow: hidden; }
+    .faq-q {
+      width: 100%; border: none; background: transparent; color: var(--ink); font: 600 15px var(--font);
+      padding: 18px 20px; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .checksum-box code {
-      display: block;
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      word-break: break-all;
-      color: var(--accent);
-    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 320ms var(--spring), padding 320ms var(--spring); color: var(--ink-2); font-size: 14px; padding: 0 20px; }
+    .faq-item.open .faq-a { max-height: 180px; padding: 0 20px 18px; }
+    .faq-item .plus { transition: transform 240ms var(--spring); font-size: 18px; color: var(--ink-3); }
+    .faq-item.open .plus { transform: rotate(45deg); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 13.5px;
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 24px;
+      background: rgba(4, 6, 12, 0.72); backdrop-filter: blur(20px);
     }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(94vw, 1100px); max-height: 88vh; border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,0.65); }
 
-    @media (max-width: 720px) {
-      .nav-pill { display: none; }
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 24px); opacity: 0; z-index: 100;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      pointer-events: none; transition: all 260ms var(--spring);
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 520ms var(--spring), transform 520ms var(--spring); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--ink-3); font-size: 13px; }
+    footer a { color: var(--ink-2); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .calc-grid, .bento { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .hero-icon { animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <img src="assets/icon-dark.png" alt="Vynqora" />
-        <span>Vynqora</span>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="nav-shell">
+    <nav class="glass">
+      <a class="brand" href="#">
+        <img src="assets/icon-dark.png" alt="Vyanqora" />
+        <span>Vyanqora</span>
       </a>
-      <nav class="nav-pill" aria-label="Sections">
-        <a href="#features" class="active">Features</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#download">Download</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
-          <span id="themeLabel">Light mode</span>
-        </button>
-        <a href="https://github.com/rajvdalvi/Vynqora" class="icon-btn" target="_blank" rel="noopener">GitHub</a>
+      <div class="nav-links">
+        <a href="#preview">Preview</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#features">Features</a>
+        <a href="#extension">Chrome</a>
+        <a href="#faq">FAQ</a>
       </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="container hero">
-      <div class="badge">v1.0.0 • Windows 10 / 11 (x64) • Multi-Network Bonding</div>
-      <h1>Every network you have,<br />pulling the same file.</h1>
-      <p class="lead">
-        Vynqora splits HTTP and torrent transfers across Wi-Fi, USB tethering, and Ethernet simultaneously — wrapped in a true AMOLED Black interface with smooth real-time telemetry.
-      </p>
-      <div class="cta-row">
-        <a href="https://github.com/rajvdalvi/Vynqora/releases/download/v1.0.0/Vynqora-Setup.exe" class="btn-primary">
-          Download Vynqora-Setup.exe (123.52 MB)
-        </a>
-        <a href="https://github.com/rajvdalvi/Vynqora" class="btn-secondary" target="_blank" rel="noopener">
-          View Source on GitHub
-        </a>
-      </div>
-      <div class="hero-note">Per-user Windows x64 setup • MIT Licensed</div>
-
-      <div class="hero-frame">
-        <img id="heroPreview" src="screenshots/downloading-dark.png" alt="Vynqora AMOLED Active Bonded Download" />
-      </div>
-    </div>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2>Built for bonded speed and clear telemetry.</h2>
-          <p>See what every connection is contributing at a glance — chunk by chunk, second by second.</p>
+      <div class="nav-right">
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-theme-btn="light">Light</button>
+          <button type="button" data-theme-btn="dark">Dark</button>
         </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/rajvdalvi/Vynqora/releases/latest">Download</a>
+      </div>
+    </nav>
+  </div>
 
-        <div class="grid-3">
-          <div class="card">
-            <h3>Multi-Interface Bonding</h3>
-            <p>Combine home Wi-Fi, phone USB tethering, and wired Ethernet simultaneously on range-capable HTTP links and BitTorrent transfers.</p>
-            <div class="lane-pills">
-              <span class="lane"><span class="dot" style="background: var(--wifi)"></span>Wi-Fi</span>
-              <span class="lane"><span class="dot" style="background: var(--usb)"></span>USB Tethering</span>
-              <span class="lane"><span class="dot" style="background: var(--eth)"></span>Ethernet</span>
+  <main class="wrap">
+    <section class="hero">
+      <img class="hero-icon" src="assets/icon-dark.png" alt="Vyanqora App Icon" />
+      <div class="pill glass"><span class="pill-dot"></span>Free &amp; Open Source · Windows 10 / 11</div>
+      <h1>Every network.<br /><span class="grad-text">One faster download.</span></h1>
+      <p class="lead">Vyanqora bonds Wi-Fi, Ethernet, and USB Tethering simultaneously into a single parallel download stream — with live telemetry and a dedicated Chrome extension.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/rajvdalvi/Vynqora/releases/latest">Download Vyanqora Setup</a>
+        <a class="btn btn-glass" href="https://github.com/rajvdalvi/Vynqora/releases/latest">Get Chrome Extension</a>
+      </div>
+      <div class="hero-meta">Windows x64 · 161.16 MB · No VPN required · MIT License</div>
+    </section>
+
+    <section class="section reveal" id="preview">
+      <div class="section-head">
+        <h2>Designed to feel effortless.</h2>
+        <p>Switch views below — click any screenshot to inspect it full screen.</p>
+      </div>
+      <div class="tabs glass" role="tablist">
+        <button class="tab active" data-shot="screenshots/downloading-dark.png" data-cap="Active multi-network download with live stream topology, spline throughput graph & chunk matrix (Dark Mode)">Dark Mode</button>
+        <button class="tab" data-shot="screenshots/downloading-light.png" data-cap="Airy Alabaster translucent interface with matching glass chrome (Light Mode)">Light Mode</button>
+        <button class="tab" data-shot="screenshots/welcome-dark.png" data-cap="Clean single-screen Welcome flow with zero telemetry prompts">Welcome</button>
+        <button class="tab" data-shot="screenshots/downloads-dark.png" data-cap="Queue overview with per-network progress bars and instant controls">Queue</button>
+        <button class="tab" data-shot="screenshots/complete-dark.png" data-cap="Completion summary showing peak speed, average speed, and per-network contribution">Summary</button>
+      </div>
+      <div class="shot-frame glass" id="shotFrame">
+        <img id="shotImg" src="screenshots/downloading-dark.png" alt="Vyanqora active multi-network download" />
+      </div>
+      <p class="shot-caption" id="shotCap">Active multi-network download with live stream topology, spline throughput graph &amp; chunk matrix (Dark Mode)</p>
+    </section>
+
+    <section class="section reveal" id="calculator">
+      <div class="section-head">
+        <h2>Estimate your bonded speed.</h2>
+        <p>Drag the sliders to simulate combining your real connections in Vyanqora.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="panel glass">
+          <div class="slider-row">
+            <div class="slider-top"><span>Wi-Fi</span><span class="slider-val" style="color:var(--wifi)" id="vWifi">80 Mbps</span></div>
+            <input type="range" id="sWifi" min="0" max="500" value="80" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>Ethernet</span><span class="slider-val" style="color:var(--eth)" id="vEth">150 Mbps</span></div>
+            <input type="range" id="sEth" min="0" max="1000" value="150" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><span>USB Tethering (5G/4G)</span><span class="slider-val" style="color:var(--usb)" id="vUsb">120 Mbps</span></div>
+            <input type="range" id="sUsb" min="0" max="500" value="120" />
+          </div>
+          <div class="slider-row" style="margin-bottom:0">
+            <div class="slider-top"><span>Test File Size</span><span class="slider-val" id="vSize">10 GB</span></div>
+            <div class="seg" id="sizeSeg">
+              <button type="button" data-gb="1">1 GB</button>
+              <button type="button" class="active" data-gb="10">10 GB</button>
+              <button type="button" data-gb="50">50 GB</button>
             </div>
           </div>
-
-          <div class="card">
-            <h3>Live Spline &amp; Chunk Matrix</h3>
-            <p>Smoothed cubic-spline throughput history paired with an interactive chunk verification grid showing exact network ownership per block.</p>
-            <div class="lane-pills">
-              <span class="lane">60s Spline Chart</span>
-              <span class="lane">Packet Conduit Motion</span>
-              <span class="lane">Stream Inspector</span>
-            </div>
+        </div>
+        <div class="panel glass calc-result">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase">Combined Bandwidth</span>
+          <div class="big-num"><span id="rMbps">350</span> <span style="font-size:20px;font-weight:600;color:var(--ink-2)">Mbps</span></div>
+          <div class="bar-track">
+            <div class="bar-seg" id="bWifi" style="background:var(--wifi);width:23%"></div>
+            <div class="bar-seg" id="bEth" style="background:var(--eth);width:43%"></div>
+            <div class="bar-seg" id="bUsb" style="background:var(--usb);width:34%"></div>
           </div>
-
-          <div class="card">
-            <h3>AMOLED Black + Light Mode</h3>
-            <p>True `#000000` OLED dark theme and crisp Alabaster light theme, synced natively with Windows 11 titlebar controls and `Slow mode` limits.</p>
-            <div class="lane-pills">
-              <span class="lane">#000000 Canvas</span>
-              <span class="lane">Slow Mode</span>
-              <span class="lane">Schedules</span>
-            </div>
+          <div class="stat-pair">
+            <div class="mini-stat"><small>Speedup vs Best Single</small><strong id="rBoost">2.3×</strong></div>
+            <div class="mini-stat"><small>Estimated Download Time</small><strong id="rTime">3m 54s</strong></div>
           </div>
+          <div class="mini-stat"><small>Effective Throughput</small><strong id="rMBs">43.8 MB/s</strong></div>
         </div>
       </div>
     </section>
 
-    <section id="screenshots">
-      <div class="container">
-        <div class="section-head">
-          <h2>AMOLED Black &amp; Alabaster Light</h2>
-          <p>Every view engineered around tabular numbers, calm spacing, and clear hierarchy.</p>
-        </div>
+    <section class="section reveal" id="features">
+      <div class="section-head">
+        <h2>Everything a power downloader needs.</h2>
+      </div>
+      <div class="bento">
+        <div class="bento-card glass"><div class="bento-ico">⚡</div><h3>Parallel Range Splitting</h3><p>Splits HTTP/HTTPS downloads into smart concurrent chunks across every active network adapter.</p></div>
+        <div class="bento-card glass"><div class="bento-ico">🌐</div><h3>No VPN Required</h3><p>Binds sockets directly to Wi-Fi, Ethernet, and USB Tethering — zero OS routing hacks.</p></div>
+        <div class="bento-card glass"><div class="bento-ico">🧲</div><h3>Built-In BitTorrent</h3><p>Handle magnet links and .torrent files with per-interface stream assignment and pause/resume.</p></div>
+        <div class="bento-card glass"><div class="bento-ico">📊</div><h3>Live Telemetry</h3><p>Smoothed 60-second spline charts, converging flow topology, and chunk verification matrix.</p></div>
+        <div class="bento-card glass"><div class="bento-ico">🧩</div><h3>Chrome Extension</h3><p>Catches browser downloads automatically over a private local bridge (<code>127.0.0.1:19388–19390</code>).</p></div>
+        <div class="bento-card glass"><div class="bento-ico">🌙</div><h3>Light &amp; Dark Modes</h3><p>Crisp translucent glass styling, fluid spring motion, bandwidth caps, and scheduling.</p></div>
+      </div>
+    </section>
 
-        <div class="grid-2">
-          <div class="shot-card">
-            <img src="screenshots/downloading-dark.png" alt="Vynqora Bonded Download — AMOLED Black" />
-            <div class="shot-meta">
-              <h3>Bonded Telemetry — AMOLED Black</h3>
-              <p>Converging connection diagram, speed multiplier readout, smoothed throughput splines, and chunk grid.</p>
-            </div>
+    <section class="section reveal" id="extension">
+      <div class="panel glass">
+        <h2 style="font-size:26px;letter-spacing:-0.025em;margin-bottom:8px">Chrome Extension &amp; Integrity Verification</h2>
+        <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:14px">Extract <code>Vyanqora-Chrome-Extension.zip</code>, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and click <strong>Load unpacked</strong>. Works with Chrome, Edge, and Brave.</p>
+        <div class="hash-box" style="background:var(--inset)">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:2px">Vyanqora-Setup.exe · SHA-256</div>
+            <code id="shaSetup">BE39B07637CFC276DFAC058393AE59B761A85D9B0FC4E78163289EB89A33A290</code>
           </div>
-          <div class="shot-card">
-            <img src="screenshots/downloading-light.png" alt="Vynqora Bonded Download — Light Mode" />
-            <div class="shot-meta">
-              <h3>Alabaster Light Mode</h3>
-              <p>Clean high-contrast daytime palette synchronized seamlessly with Windows 11 caption controls.</p>
-            </div>
+          <button class="btn btn-glass btn-sm" type="button" data-copy="shaSetup">Copy SHA-256</button>
+        </div>
+        <div class="hash-box" style="background:var(--inset)">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:2px">Vyanqora-Chrome-Extension.zip · SHA-256</div>
+            <code id="shaExt">5A800A486FF862FF483CDF128DEE5133F8A09D36BC3AC29A5C7858001CCDA285</code>
           </div>
-          <div class="shot-card">
-            <img src="screenshots/downloads-dark.png" alt="Vynqora Downloads Queue" />
-            <div class="shot-meta">
-              <h3>Downloads Queue</h3>
-              <p>Multi-network segmented progress bars, instant status filtering, and active speed readout.</p>
-            </div>
-          </div>
-          <div class="shot-card">
-            <img src="screenshots/complete-dark.png" alt="Vynqora Completion Summary" />
-            <div class="shot-meta">
-              <h3>Completion Breakdown</h3>
-              <p>Elapsed duration, peak speed, chunk count, and exact per-network byte share summary.</p>
-            </div>
-          </div>
+          <button class="btn btn-glass btn-sm" type="button" data-copy="shaExt">Copy SHA-256</button>
         </div>
       </div>
     </section>
 
-    <section id="download">
-      <div class="container">
-        <div class="section-head">
-          <h2>Download &amp; Verify</h2>
-          <p>Single-file Windows x64 installer with zero external runtime prerequisites.</p>
+    <section class="section reveal" id="faq">
+      <div class="section-head"><h2>Questions, answered.</h2></div>
+      <div class="faq">
+        <div class="faq-item glass open">
+          <button class="faq-q" type="button">Can Vyanqora really combine Wi-Fi and USB Tethering?<span class="plus">+</span></button>
+          <div class="faq-a">Yes. Each parallel download stream binds directly to its assigned network adapter, letting Wi-Fi, Ethernet, and mobile tethering pull different chunks simultaneously.</div>
         </div>
-
-        <div class="checksum-box">
-          <h3>Vynqora v1.0.0 — Windows Setup (<code>Vynqora-Setup.exe</code>)</h3>
-          <p style="color: var(--subtext); font-size: 14px; margin-top: 6px;">
-            123.52 MB • Inno Setup 6 • Built by Raj Dalvi
-          </p>
-          <code>SHA-256: B22CEF434DACE8F0452B9576E178CA9ECB63A83098C359CE12E4AAB056CE6C40</code>
-          <div class="cta-row" style="justify-content: flex-start; margin-top: 20px; margin-bottom: 0;">
-            <a href="https://github.com/rajvdalvi/Vynqora/releases/download/v1.0.0/Vynqora-Setup.exe" class="btn-primary">
-              Download Vynqora-Setup.exe
-            </a>
-            <a href="https://github.com/rajvdalvi/Vynqora/releases" class="btn-secondary" target="_blank" rel="noopener">
-              All Releases
-            </a>
-          </div>
+        <div class="faq-item glass">
+          <button class="faq-q" type="button">Does the Chrome extension upload my data anywhere?<span class="plus">+</span></button>
+          <div class="faq-a">Never. The extension communicates exclusively with your local Vyanqora desktop app over 127.0.0.1 (ports 19388–19390).</div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q" type="button">Is Vyanqora free to use?<span class="plus">+</span></button>
+          <div class="faq-a">Yes — completely free with no ads, released under the MIT License by Raj Dalvi.</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>Vynqora v1.0.0 — © 2026 Raj Dalvi (MIT License)</span>
-      <span><a href="https://github.com/rajvdalvi/Vynqora" target="_blank" rel="noopener">github.com/rajvdalvi/Vynqora</a></span>
-    </div>
+    <p>© 2026 <strong>Raj Dalvi</strong> · <a href="https://github.com/rajvdalvi/Vynqora">GitHub</a> · <a href="https://github.com/rajvdalvi/Vynqora/releases/latest">Releases</a> · <a href="https://rajvdalvi.github.io/Spacy/">Also try Spacy</a></p>
   </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lbImg" alt="Preview" /></div>
+  <div class="toast glass" id="toast">Copied to clipboard</div>
 
   <script>
     const root = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    const label = document.getElementById('themeLabel');
-    const heroPreview = document.getElementById('heroPreview');
+    const saved = localStorage.getItem('vyanqora-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function setTheme(t) {
+      root.dataset.theme = t;
+      localStorage.setItem('vyanqora-theme', t);
+      document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === t));
+    }
+    setTheme(saved);
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeBtn)));
 
-    toggle.addEventListener('click', () => {
-      const isLight = root.classList.toggle('light');
-      root.classList.toggle('dark', !isLight);
-      label.textContent = isLight ? 'AMOLED Dark' : 'Light mode';
-      heroPreview.src = isLight ? 'screenshots/downloading-light.png' : 'screenshots/downloading-dark.png';
+    // Screenshot switcher + lightbox
+    const shotImg = document.getElementById('shotImg');
+    const shotCap = document.getElementById('shotCap');
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      shotImg.style.opacity = '0.2';
+      setTimeout(() => {
+        shotImg.src = t.dataset.shot;
+        shotCap.textContent = t.dataset.cap;
+        shotImg.style.opacity = '1';
+      }, 130);
+    }));
+    const lb = document.getElementById('lightbox');
+    document.getElementById('shotFrame').addEventListener('click', () => {
+      document.getElementById('lbImg').src = shotImg.src;
+      lb.classList.add('open');
     });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Multi-network calculator
+    let fileGb = 10;
+    function updateCalc() {
+      const w = +document.getElementById('sWifi').value;
+      const e = +document.getElementById('sEth').value;
+      const u = +document.getElementById('sUsb').value;
+      const total = w + e + u;
+      const best = Math.max(w, e, u, 1);
+      document.getElementById('vWifi').textContent = w + ' Mbps';
+      document.getElementById('vEth').textContent = e + ' Mbps';
+      document.getElementById('vUsb').textContent = u + ' Mbps';
+      document.getElementById('vSize').textContent = fileGb + ' GB';
+      document.getElementById('rMbps').textContent = total.toLocaleString();
+      document.getElementById('rMBs').textContent = (total / 8).toFixed(1) + ' MB/s';
+      document.getElementById('rBoost').textContent = (total > 0 ? (total / best).toFixed(1) : '0.0') + '×';
+      const denom = Math.max(total, 1);
+      document.getElementById('bWifi').style.width = (w / denom * 100) + '%';
+      document.getElementById('bEth').style.width = (e / denom * 100) + '%';
+      document.getElementById('bUsb').style.width = (u / denom * 100) + '%';
+      if (total <= 0) { document.getElementById('rTime').textContent = '—'; return; }
+      const sec = Math.round((fileGb * 1024 * 8) / total);
+      const m = Math.floor(sec / 60), s = sec % 60;
+      document.getElementById('rTime').textContent = m >= 60 ? `${Math.floor(m/60)}h ${m%60}m` : `${m}m ${String(s).padStart(2,'0')}s`;
+    }
+    ['sWifi','sEth','sUsb'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    document.querySelectorAll('#sizeSeg button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#sizeSeg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); fileGb = +b.dataset.gb; updateCalc();
+    }));
+    updateCalc();
+
+    // Copy SHA-256 + Toast
+    const toast = document.getElementById('toast');
+    document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+      const txt = document.getElementById(btn.dataset.copy).textContent.trim();
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      toast.textContent = 'SHA-256 copied!';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>
